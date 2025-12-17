@@ -1,0 +1,36 @@
+.btn-pink {
+  background-color: #f7b4c2;
+  color: white;
+  border-radius: 25px;
+  border: none;
+  transition: 0.3s;
+}
+.btn-pink:hover {
+  background-color: #f49ab1;
+}
+
+.btn-outline-pink {
+  border: 1px solid #f7b4c2;
+  color: #f7b4c2;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+.btn-outline-pink:hover {
+  background-color: #f7b4c2;
+  color: white;
+}
+
+.bg-pink {
+  background-color: #f7b4c2 !important;
+}
+
+.text-pink {
+  color: #f49ab1 !important;
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+.hover-scale:hover {
+  transform: scale(1.03);
+}

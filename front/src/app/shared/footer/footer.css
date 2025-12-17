@@ -1,0 +1,32 @@
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css');
+
+.footer {
+  background-color: #fffafc;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  font-family: 'Inter', sans-serif;
+}
+
+.text-pink {
+  color: #f49ab1 !important;
+}
+
+.link {
+  color: #777;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.link:hover {
+  color: #f49ab1;
+}
+
+hr {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.bi {
+  transition: transform 0.3s ease;
+}
+.bi:hover {
+  transform: scale(1.2);
+  color: #f7b4c2;
+}

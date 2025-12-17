@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold text-pink fs-4" href="#">
+      K-Beauty ✨
+    </a>
+
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active text-dark fw-semibold" routerLink="">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-semibold" routerLink="/skincare">skincare</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-semibold" routerLink="/makeup">makeup</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-semibold" routerLink="/produit">produit solder</a>
+        </li>
+      </ul>
+
+      <!-- Search + Actions -->
+      <form class="d-flex me-3">
+        <input class="form-control rounded-pill me-2" type="search" placeholder="Rechercher un produit..."
+          aria-label="Search" />
+      </form>
+
+      <div class="d-flex align-items-center gap-2">
+        <button *ngIf="isAdmin" class="btn btn-outline-secondary rounded-pill px-3" routerLink="/admin">
+          Administration
+        </button>
+        <button *ngIf="!isLogged" class="btn btn-outline-pink rounded-pill px-3" routerLink="/auth/login">
+          Connexion
+        </button>
+        <button *ngIf="isLogged" class="btn btn-outline-secondary rounded-pill px-3" type="button" (click)="logout()">
+          Déconnexion
+        </button>
+        <button class="btn btn-pink rounded-pill px-3" routerLink="/panier">
+          <i class="bi bi-bag-heart"></i> Panier
+          <span class="cart-count" *ngIf="cartItemCount() > 0">{{ cartItemCount() }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,174 @@
+<div class="admin-container">
+    <h2 class="mb-4">Tableau de bord administrateur</h2>
+
+    <div class="grid">
+        <section class="panel">
+            <div class="panel-header">
+                <h3>{{ editingProductId ? 'Modifier un produit' : 'Nouveau produit' }}</h3>
+                <button class="btn-secondary" type="button" (click)="resetProductForm()" *ngIf="editingProductId">
+                    Annuler
+                </button>
+            </div>
+
+            <form [formGroup]="productForm" (ngSubmit)="submitProduct()" class="form-grid">
+                <label>
+                    Nom
+                    <input type="text" formControlName="name" />
+                </label>
+
+                <label>
+                    Catégorie
+                    <input type="text" formControlName="category" />
+                </label>
+
+                <label>
+                    Prix
+                    <input type="number" formControlName="price" step="0.01" min="0" />
+                </label>
+
+                <label>
+                    Stock
+                    <input type="number" formControlName="stock" min="0" />
+                </label>
+
+                <label class="span-2">
+                    Image (URL)
+                    <input type="text" formControlName="imageUrl" />
+                </label>
+
+                <label class="span-2">
+                    Description
+                    <textarea rows="3" formControlName="description"></textarea>
+                </label>
+
+                <label class="checkbox span-2">
+                    <input type="checkbox" formControlName="isActive" /> Produit actif
+                </label>
+
+                <button class="btn-primary span-2" type="submit" [disabled]="savingProduct">
+                    {{ savingProduct ? 'Enregistrement...' : (editingProductId ? 'Mettre à jour' : 'Ajouter le produit')
+                    }}
+                </button>
+            </form>
+
+            <p class="error" *ngIf="productError">{{ productError }}</p>
+        </section>
+
+        <section class="panel">
+            <h3>Produits</h3>
+
+            <p *ngIf="loadingProducts">Chargement des produits...</p>
+            <p *ngIf="!loadingProducts && products.length === 0">Aucun produit enregistré.</p>
+
+            <table *ngIf="products.length > 0" class="table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Statut</th>
+                        <th class="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let product of products">
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.category || '—' }}</td>
+                        <td>{{ product.price | number:'1.2-2' }} €</td>
+                        <td>{{ product.stock }}</td>
+                        <td>
+                            <span class="badge" [class.badge-active]="product.isActive"
+                                [class.badge-inactive]="!product.isActive">
+                                {{ product.isActive ? 'Actif' : 'Inactif' }}
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <button class="btn-link" type="button" (click)="editProduct(product)">Modifier</button>
+                            <button class="btn-link danger" type="button"
+                                (click)="deleteProduct(product._id!)">Supprimer</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h3>Utilisateurs</h3>
+                <button class="btn-secondary" type="button" (click)="clearUserForm()" *ngIf="editingUserId">
+                    Annuler
+                </button>
+            </div>
+
+            <p *ngIf="loadingUsers">Chargement des utilisateurs...</p>
+            <p *ngIf="!loadingUsers && users.length === 0">Aucun utilisateur trouvé.</p>
+
+            <table *ngIf="users.length > 0" class="table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Rôle</th>
+                        <th class="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of users">
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.phone }}</td>
+                        <td>
+                            <span class="badge" [class.badge-active]="user.role === 'admin'"
+                                [class.badge-inactive]="user.role !== 'admin'">
+                                {{ user.role === 'admin' ? 'Admin' : 'Client' }}
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <button class="btn-link" type="button" (click)="selectUser(user)">Modifier</button>
+                            <button class="btn-link danger" type="button"
+                                (click)="deleteUser(user._id)">Supprimer</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <form *ngIf="editingUserId" [formGroup]="userForm" (ngSubmit)="submitUser()" class="form-grid mt-3">
+                <label>
+                    Prénom
+                    <input type="text" formControlName="firstName" />
+                </label>
+
+                <label>
+                    Nom
+                    <input type="text" formControlName="lastName" />
+                </label>
+
+                <label class="span-2">
+                    Email
+                    <input type="email" formControlName="email" />
+                </label>
+
+                <label class="span-2">
+                    Téléphone
+                    <input type="text" formControlName="phone" />
+                </label>
+
+                <label class="span-2">
+                    Rôle
+                    <select formControlName="role">
+                        <option value="user">Client</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </label>
+
+                <button class="btn-primary span-2" type="submit" [disabled]="savingUser">
+                    {{ savingUser ? 'Enregistrement...' : 'Mettre à jour' }}
+                </button>
+            </form>
+
+            <p class="error" *ngIf="userError">{{ userError }}</p>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="container mt-5" style="max-width: 400px;">
+  <h2 class="text-center mb-4">👤 Mon Profil</h2>
+
+  <div class="card shadow-sm p-4">
+    <p><strong>Nom :</strong> {{ name || 'Non renseigné' }}</p>
+    <p><strong>Email :</strong> {{ email || 'Non renseigné' }}</p>
+    <p><strong>Téléphone :</strong> {{ phone || 'Non renseigné' }}</p>
+    <p><strong>Rôle :</strong> {{ role || 'Utilisateur' }}</p>
+    <button class="btn btn-danger w-100 mt-3" (click)="logout()">Déconnexion</button>
+  </div>
+</div>

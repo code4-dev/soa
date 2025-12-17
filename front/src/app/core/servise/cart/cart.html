@@ -1,0 +1,47 @@
+<div class="cart-wrapper">
+  <h2 class="cart-title">Mon panier</h2>
+
+  <ng-container *ngIf="itemCount() > 0; else emptyCart">
+    <div class="cart-grid">
+      <section class="cart-items">
+        <article class="cart-item" *ngFor="let item of items(); trackBy: trackByUid">
+          <div class="item-image" *ngIf="item.imageUrl">
+            <img [src]="item.imageUrl" [alt]="item.name" loading="lazy" />
+          </div>
+
+          <div class="item-details">
+            <h5>{{ item.name }}</h5>
+            <p class="unit-price">{{ item.price | currency:'EUR':'symbol' }}</p>
+            <div class="quantity-controls">
+              <button type="button" (click)="decrement(item)">−</button>
+              <input type="number" min="1" [ngModel]="item.quantity"
+                (ngModelChange)="onQuantityChange(item.uid, $event)" />
+              <button type="button" (click)="increment(item)">+</button>
+            </div>
+          </div>
+
+          <div class="item-summary">
+            <span class="subtotal">{{ item.price * item.quantity | currency:'EUR':'symbol' }}</span>
+            <button type="button" class="remove" (click)="remove(item.uid)">Supprimer</button>
+          </div>
+        </article>
+      </section>
+
+      <aside class="cart-summary">
+        <h4>Résumé</h4>
+        <p>Total articles : <strong>{{ itemCount() }}</strong></p>
+        <p class="grand-total">Total : <strong>{{ total() | currency:'EUR':'symbol' }}</strong></p>
+        <button type="button" class="btn-primary" (click)="goToCheckout()">Passer au paiement</button>
+        <button type="button" class="btn-secondary" (click)="clear()">Vider le panier</button>
+      </aside>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyCart>
+    <div class="empty-state">
+      <h4>Votre panier est vide.</h4>
+      <p>Ajoutez des produits pour commencer votre commande.</p>
+      <a routerLink="/" class="btn-primary">Découvrir les produits</a>
+    </div>
+  </ng-template>
+</div>

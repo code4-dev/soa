@@ -1,0 +1,52 @@
+<div class="container mt-4">
+
+  <!-- Hero Section -->
+  <div class="text-center mb-5 p-5 rounded bg-light shadow-sm">
+    <h1 class="fw-bold text-dark">💄 Maquillage Coréen 💄</h1>
+    <p class="text-muted fs-5">Explorez les best-sellers pour un teint parfait et un look éclatant ✨</p>
+    <button class="btn btn-pink mt-2 px-4 py-2">Voir les nouveautés</button>
+  </div>
+
+  <!-- Categories (ex: lèvres, yeux, teint...) -->
+  <h3 class="mb-3 fw-bold text-center text-uppercase">Catégories Makeup</h3>
+  <div class="row g-3 mb-5">
+    <div class="col-6 col-md-3" *ngFor="let c of makeupCategories">
+      <div class="card border-0 shadow-sm text-center h-100 hover-scale">
+        <img [src]="c.img" class="card-img-top rounded-top" [alt]="c.name" />
+        <div class="card-body">
+          <h6 class="card-title fw-semibold">{{ c.name }}</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold text-uppercase">Produits Makeup en vedette</h3>
+    <a class="text-decoration-none text-pink small" href="#">Voir tout</a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-6 col-md-3" *ngFor="let p of makeupList">
+      <div class="card border-0 shadow-sm hover-scale">
+        <div class="position-relative">
+          <img [src]="p.image" class="card-img-top rounded-top" [alt]="p.title" />
+          <span *ngIf="p.badge" class="badge bg-pink position-absolute top-0 start-0 m-2">{{ p.badge }}</span>
+        </div>
+        <div class="card-body">
+          <h6 class="fw-semibold mb-1">{{ p.title }}</h6>
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-bold text-dark">{{ p.price | currency:'EUR' }}</span>
+            <small class="text-warning">★ {{ p.rating }}</small>
+          </div>
+
+          <button class="btn btn-outline-pink w-100" (click)="addToCart(p)">
+            Ajouter au panier 🛍️
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

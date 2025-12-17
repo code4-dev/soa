@@ -1,0 +1,54 @@
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css');
+
+.text-pink {
+  color: #f49ab1 !important;
+}
+
+.btn-pink {
+  background-color: #f7b4c2;
+  color: white;
+  border: none;
+  transition: 0.3s;
+  position: relative;
+}
+.btn-pink:hover {
+  background-color: #f49ab1;
+  color: white;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background-color: #dc267f;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.btn-outline-pink {
+  border: 1px solid #f7b4c2;
+  color: #f7b4c2;
+  transition: 0.3s;
+}
+.btn-outline-pink:hover {
+  background-color: #f7b4c2;
+  color: white;
+}
+
+.nav-link {
+  transition: color 0.3s ease;
+}
+.nav-link:hover {
+  color: #f49ab1 !important;
+}
+
+.form-control {
+  border-radius: 25px;
+  border-color: #f7b4c2;
+}

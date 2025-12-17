@@ -1,0 +1,119 @@
+<ng-container *ngIf="itemCount() > 0; else emptyCheckout">
+    <div class="checkout-wrapper">
+        <div class="checkout-grid">
+            <section class="order-summary">
+                <h2>Résumé de la commande</h2>
+
+                <div class="summary-items">
+                    <article class="summary-item" *ngFor="let item of items(); trackBy: trackItem">
+                        <div class="summary-details">
+                            <h5>{{ item.name }}</h5>
+                            <p class="quantity">Quantité : {{ item.quantity }}</p>
+                        </div>
+                        <p class="price">{{ item.price * item.quantity | currency:'EUR':'symbol' }}</p>
+                    </article>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong>{{ total() | currency:'EUR':'symbol' }}</strong>
+                </div>
+            </section>
+
+            <section class="payment-form" [formGroup]="checkoutForm">
+                <h2>Paiement sécurisé</h2>
+
+                <form (ngSubmit)="submit()">
+                    <fieldset formGroupName="contact">
+                        <legend>Coordonnées</legend>
+                        <label>
+                            Nom complet
+                            <input formControlName="name" type="text" placeholder="ex: Kim Yuna" />
+                            <span class="error" *ngIf="controlInvalid('contact.name')">Nom requis.</span>
+                        </label>
+
+                        <label>
+                            Email
+                            <input formControlName="email" type="email" placeholder="ex: yuna@mail.com" />
+                            <span class="error" *ngIf="controlInvalid('contact.email')">Email valide requis.</span>
+                        </label>
+
+                        <label>
+                            Téléphone
+                            <input formControlName="phone" type="tel" placeholder="ex: +33 6 12 34 56 78" />
+                            <span class="error" *ngIf="controlInvalid('contact.phone')">Téléphone requis.</span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset formGroupName="shipping">
+                        <legend>Adresse de livraison</legend>
+                        <label>
+                            Adresse
+                            <input formControlName="line1" type="text" placeholder="numéro et rue" />
+                            <span class="error" *ngIf="controlInvalid('shipping.line1')">Adresse requise.</span>
+                        </label>
+
+                        <label>
+                            Complément d'adresse
+                            <input formControlName="line2" type="text" placeholder="Bâtiment, appartement..." />
+                        </label>
+
+                        <div class="grid">
+                            <label>
+                                Ville
+                                <input formControlName="city" type="text" />
+                                <span class="error" *ngIf="controlInvalid('shipping.city')">Ville requise.</span>
+                            </label>
+
+                            <label>
+                                Code postal
+                                <input formControlName="postalCode" type="text" />
+                                <span class="error" *ngIf="controlInvalid('shipping.postalCode')">Code postal
+                                    requis.</span>
+                            </label>
+                        </div>
+
+                        <label>
+                            Pays
+                            <input formControlName="country" type="text" />
+                            <span class="error" *ngIf="controlInvalid('shipping.country')">Pays requis.</span>
+                        </label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Méthode de paiement</legend>
+                        <div class="payment-options">
+                            <label>
+                                <input type="radio" value="card" formControlName="paymentMethod" />
+                                Carte bancaire
+                            </label>
+                            <label>
+                                <input type="radio" value="cash_on_delivery" formControlName="paymentMethod" />
+                                Paiement à la livraison
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" (click)="backToCart()">Retour au panier</button>
+                        <button type="submit" class="btn-primary" [disabled]="isSubmitting || checkoutForm.invalid">
+                            <span *ngIf="!isSubmitting">Confirmer et payer</span>
+                            <span *ngIf="isSubmitting">Traitement…</span>
+                        </button>
+                    </div>
+
+                    <p class="feedback error" *ngIf="errorMessage">{{ errorMessage }}</p>
+                    <p class="feedback success" *ngIf="successMessage">{{ successMessage }}</p>
+                </form>
+            </section>
+        </div>
+    </div>
+</ng-container>
+
+<ng-template #emptyCheckout>
+    <div class="empty-checkout">
+        <h3>Votre panier est vide</h3>
+        <p>Ajoutez des produits avant de finaliser votre commande.</p>
+        <a routerLink="/" class="btn-primary">Revenir à la boutique</a>
+    </div>
+</ng-template>

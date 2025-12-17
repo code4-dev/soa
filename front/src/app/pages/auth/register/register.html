@@ -1,0 +1,120 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="text-center mb-4">Créer un compte</h3>
+
+                    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label">Prénom</label>
+                                <input type="text" id="firstName" class="form-control"
+                                    [ngClass]="{ 'is-invalid': (submitted || f['firstName'].touched) && f['firstName'].invalid }"
+                                    placeholder="Votre prénom" formControlName="firstName" />
+                                <div class="text-danger small mt-1"
+                                    *ngIf="(submitted || f['firstName'].touched) && f['firstName'].invalid">
+                                    <span *ngIf="f['firstName'].hasError('required')">Le prénom est requis.</span>
+                                    <span *ngIf="f['firstName'].hasError('minlength')">Minimum 2 caractères.</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label">Nom</label>
+                                <input type="text" id="lastName" class="form-control"
+                                    [ngClass]="{ 'is-invalid': (submitted || f['lastName'].touched) && f['lastName'].invalid }"
+                                    placeholder="Votre nom" formControlName="lastName" />
+                                <div class="text-danger small mt-1"
+                                    *ngIf="(submitted || f['lastName'].touched) && f['lastName'].invalid">
+                                    <span *ngIf="f['lastName'].hasError('required')">Le nom est requis.</span>
+                                    <span *ngIf="f['lastName'].hasError('minlength')">Minimum 2 caractères.</span>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="phone" class="form-label">Téléphone</label>
+                                <input type="text" id="phone" class="form-control"
+                                    [ngClass]="{ 'is-invalid': (submitted || f['phone'].touched) && f['phone'].invalid }"
+                                    placeholder="+21612345678" formControlName="phone" />
+                                <div class="text-danger small mt-1"
+                                    *ngIf="(submitted || f['phone'].touched) && f['phone'].invalid">
+                                    <span *ngIf="f['phone'].hasError('required')">Le téléphone est requis.</span>
+                                    <span *ngIf="f['phone'].hasError('pattern')">Format attendu : uniquement des
+                                        chiffres, optionnellement précédés de +.</span>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" class="form-control"
+                                    [ngClass]="{ 'is-invalid': (submitted || f['email'].touched) && f['email'].invalid }"
+                                    placeholder="exemple@mail.com" formControlName="email" />
+                                <div class="text-danger small mt-1"
+                                    *ngIf="(submitted || f['email'].touched) && f['email'].invalid">
+                                    <span *ngIf="f['email'].hasError('required')">L'email est requis.</span>
+                                    <span *ngIf="f['email'].hasError('email')">Entrez un email valide.</span>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="password" class="form-label">Mot de passe</label>
+                                <input [type]="showPassword ? 'text' : 'password'" id="password" class="form-control"
+                                    [ngClass]="{ 'is-invalid': (submitted || f['password'].touched) && f['password'].invalid }"
+                                    placeholder="Mot de passe sécurisé" formControlName="password" />
+                                <div class="text-danger small mt-1"
+                                    *ngIf="(submitted || f['password'].touched) && f['password'].invalid">
+                                    <span *ngIf="f['password'].hasError('required')">Le mot de passe est requis.</span>
+                                    <span *ngIf="f['password'].hasError('minlength')">Minimum 8 caractères.</span>
+                                    <span *ngIf="f['password'].hasError('pattern')">Incluez des majuscules, minuscules,
+                                        chiffres et symboles.</span>
+                                </div>
+
+                                <div class="progress mt-2" style="height: 6px;">
+                                    <div class="progress-bar" [class]="passwordStrengthClass"
+                                        [style.width.%]="passwordStrength"></div>
+                                </div>
+                                <small class="text-muted">{{ passwordStrengthText }}</small>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+                                <input [type]="showPassword ? 'text' : 'password'" id="confirmPassword"
+                                    class="form-control"
+                                    [ngClass]="{ 'is-invalid': (submitted || f['confirmPassword'].touched) && f['confirmPassword'].invalid }"
+                                    placeholder="Confirmez votre mot de passe" formControlName="confirmPassword" />
+                                <div class="text-danger small mt-1"
+                                    *ngIf="(submitted || f['confirmPassword'].touched) && f['confirmPassword'].invalid">
+                                    <span *ngIf="f['confirmPassword'].hasError('required')">La confirmation est
+                                        requise.</span>
+                                    <span *ngIf="f['confirmPassword'].hasError('passwordMismatch')">Les mots de passe ne
+                                        correspondent pas.</span>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="showPassword"
+                                        (change)="showPassword = !showPassword" />
+                                    <label class="form-check-label" for="showPassword">Afficher le mot de passe</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+                            {{ errorMessage }}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mt-4" [disabled]="isSubmitting">
+                            {{ isSubmitting ? 'Création du compte...' : 'Créer le compte' }}
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <span>Déjà un compte ? </span>
+                        <a routerLink="/auth/login" class="text-decoration-none">Se connecter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
